@@ -136,6 +136,8 @@
   const btnTimers = new WeakMap();
   function flashAdded(btn, defaultLabel) {
     clearTimeout(btnTimers.get(btn));
+    btn.classList.remove('added');
+    void btn.offsetWidth;
     btn.classList.add('added');
     btn.textContent = '✓ Aggiunto';
     btnTimers.set(btn, setTimeout(() => {
@@ -161,7 +163,7 @@
 
   // --- Navigazione One-Page con Scroll Spy ---
   const navLinks = [...$$('nav a')];
-  const sections = [...$$('main > section[id]')];
+  const sections = [...$$('main > section[id]:not(#fidelity-card-section)')];
 
   function setActiveLink(id) {
     navLinks.forEach(a =>
@@ -206,6 +208,25 @@
     const open = $('#nav').classList.toggle('open');
     e.currentTarget.setAttribute('aria-expanded', String(open));
   });
+
+  // --- Sezione Fidelity Card dedicata ---
+  const fidelitySection = $('#fidelity-card-section');
+  const fidelityTrigger = $('#fidelity-trigger');
+  const fidelityClose = $('#fidelity-close');
+
+  function toggleFidelitySection(forceOpen) {
+    if (!fidelitySection || !fidelityTrigger) return;
+    const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : fidelitySection.hidden;
+    fidelitySection.hidden = !nextOpen;
+    fidelityTrigger.setAttribute('aria-expanded', String(nextOpen));
+    if (nextOpen) {
+      fidelitySection.classList.add('is-visible');
+      fidelitySection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  fidelityTrigger.addEventListener('click', () => toggleFidelitySection(true));
+  if (fidelityClose) fidelityClose.addEventListener('click', () => toggleFidelitySection(false));
 
   // --- Lista della spesa (localStorage) ---
   const STORAGE_KEY = 'convi_lista_spesa_v2';
@@ -291,7 +312,6 @@
   }
 
   cartToggle.addEventListener('click', () => toggleCart(true));
-  $('#fidelity-trigger').addEventListener('click', () => toggleCart(true));
   $('#cart-close').addEventListener('click', () => toggleCart(false));
   backdrop.addEventListener('click', () => toggleCart(false));
   addEventListener('keydown', e => {
@@ -646,19 +666,20 @@
   });
   preparaTicket();
 
-  // --- Diventa fornitore & Diventa partner ---
-  function selectPartnerTab(kind) {
-    $$('.partner-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.partner === kind)));
-    $$('[data-partner-card]').forEach(c => {
-      const match = c.dataset.partnerCard === kind;
-      c.classList.toggle('active', match);
-      c.classList.toggle('dimmed', !match);
+  // --- Form Invia una mail ---
+  const mailForm = $('#mail-form');
+  if (mailForm) {
+    mailForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const nome = $('#mail-nome').value.trim();
+      const oggetto = $('#mail-oggetto').value.trim();
+      const testo = $('#mail-testo').value.trim();
+      const subject = encodeURIComponent(`[Convì] ${oggetto}`);
+      const body = encodeURIComponent(`Nome: ${nome}\n\n${testo}`);
+      $('#mail-status').textContent = 'Apertura client email in corso...';
+      location.href = `mailto:info@convi-esempio.it?subject=${subject}&body=${body}`;
     });
   }
-
-  $$('.partner-tab').forEach(t => t.addEventListener('click', () => selectPartnerTab(t.dataset.partner)));
-  $$('[data-select-partner]').forEach(a => a.addEventListener('click', () => selectPartnerTab(a.dataset.selectPartner)));
-  selectPartnerTab('fornitore');
 
   // --- Controllo animazioni ---
   const motionBtn = $('#motion');
