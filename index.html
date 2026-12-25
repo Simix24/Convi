@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Convì - Perché conviene. La spesa di tutti i giorni, fresca e al prezzo giusto, vicino a casa tua. Sfoglia il volantino, scopri i marchi e trova il negozio più vicino.">
+  <meta name="theme-color" content="#073F3C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Convì - Perché conviene</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="ConvìAlt.png" type="image/png">
+  <link rel="apple-touch-icon" href="ConvìAlt.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Salta al contenuto</a>
+
+  <header>
+    <button id="fidelity-trigger" class="fidelity-card" type="button" aria-label="Fidelity Card Convì - Apri dettagli carta fedeltà">
+      <span class="fidelity-chip" aria-hidden="true"></span>
+      <span class="fidelity-meta">
+        <span class="fidelity-tag">Fidelity Card</span>
+        <strong class="fidelity-brand">Convì</strong>
+      </span>
+      <span class="fidelity-pts">485 pt</span>
+    </button>
+
+    <div class="header-actions">
+      <button id="cart-toggle" class="cart-btn" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-label="Apri la lista della spesa">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.6L21 7H6.8"/>
+          <circle cx="9.5" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+        </svg>
+        <span class="cart-label">Lista</span>
+        <span id="cart-count" class="badge count">0</span>
+      </button>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri menu di navigazione">Menu</button>
+    </div>
+
+    <nav id="nav" aria-label="Navigazione principale">
+      <a href="#home">Home</a>
+      <a href="#prodotti">Prodotti</a>
+      <a href="#marchio-convi">Marchio Convì</a>
+      <a href="#volantino">Volantino</a>
+      <a href="#linee-speciali">Linee speciali</a>
+      <a href="#parafarmacia">Parafarmacia</a>
+      <a href="#chef">Grandi Chef</a>
+      <a href="#avvisi">Avvisi</a>
+      <a href="#negozi">Negozi</a>
+      <a href="#fornitori-partner">Fornitori &amp; Partner</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pill-accent">Nuova stagione • Fidelity &amp; Risparmio</span>
+          <h1>Convì.<br>Perché conviene.</h1>
+          <p>La spesa di tutti i giorni, fresca e al prezzo giusto, vicino a casa tua.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#volantino">Sfoglia il volantino</a>
+            <a class="btn volt" href="#marchio-convi">Prodotti a marchio Convì</a>
+            <a class="btn ghost" href="#negozi">Trova il negozio</a>
+          </div>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <img src="Convì.png" alt="" width="200" height="200">
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div>
+          <span id="marquee-track-a"></span>
+          <span id="marquee-track-b"></span>
+        </div>
+      </div>
+
+      <div class="wrap grid">
+        <a class="tile reveal" href="#volantino">
+          <h3>Offerte della settimana</h3>
+          <p>Gira le carte del volantino e scopri quanto risparmi.</p>
+        </a>
+        <a class="tile reveal" href="#domicilio">
+          <h3>Spesa a domicilio</h3>
+          <p>Ordini su Deliveroo, arriva comodamente a casa tua.</p>
+        </a>
+        <a class="tile reveal" href="#novita">
+          <h3>Servizi in negozio</h3>
+          <p>Tutto quello che ti semplifica la spesa di ogni giorno.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap" id="prodotti">
+      <div class="section-head">
+        <h2>I nostri prodotti</h2>
+        <p>Cerca per nome o filtra per reparto. Aggiungi ciò che ti serve alla tua lista della spesa.</p>
+      </div>
+
+      <div class="search-row">
+        <div class="search-field">
+          <label for="cerca">Cerca un prodotto</label>
+          <input id="cerca" type="search" placeholder="Es. pasta, olio, mozzarella..." autocomplete="off">
+        </div>
+        <label class="check-inline">
+          <input id="solo-offerte" type="checkbox">
+          Solo in offerta
+        </label>
+      </div>
+
+      <div class="filters" id="reparti" role="group" aria-label="Filtra per reparto"></div>
+      <p class="result-meta" id="catalogo-meta" aria-live="polite"></p>
+      <div class="grid small" id="catalogo"></div>
+      <p id="vuoto" class="empty-state" hidden>Nessun prodotto trovato. Prova con un altro nome o reparto.</p>
+    </section>
+
+    <section class="wrap" id="marchio-convi">
+      <div class="section-head">
+        <span class="pill-accent">Private Label</span>
+        <h2>Scopri i prodotti a marchio Convì</h2>
+        <p>Qualità selezionata, filiera controllata e convenienza quotidiana firmata Convì.</p>
+      </div>
+      <div class="grid small" id="brand-grid"></div>
+    </section>
+
+    <section class="wrap" id="volantino">
+      <div class="section-head">
+        <h2>Volantino delle feste</h2>
+        <p>Valido dal 28 dicembre 2026 al 10 gennaio 2027. Offerte di esempio: tocca una carta per girarla.</p>
+      </div>
+
+      <div class="filters" id="pagine" role="group" aria-label="Pagine del volantino"></div>
+
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 id="titolo" tabindex="-1"></h3>
+          <span class="badge subtle" id="num-offerte"></span>
+        </div>
+        <div class="grid small" id="cards"></div>
+      </div>
+
+      <div class="filters pager">
+        <button id="prima" type="button">← Precedente</button>
+        <span id="num" aria-live="polite"></span>
+        <button id="dopo" type="button">Successiva →</button>
+        <button id="stampa" type="button">Stampa o salva in PDF</button>
+      </div>
+    </section>
+
+    <section class="wrap" id="linee-speciali">
+      <div class="section-head">
+        <h2>Linee speciali Convì</h2>
+        <p>Tre mondi dedicati a natura, infanzia e amici a quattro zampe.</p>
+      </div>
+
+      <div class="special-tabs" role="tablist" aria-label="Sezioni speciali del volantino">
+        <button class="special-tab" type="button" role="tab" aria-selected="true" data-line="NaturalBIO">NaturalBIO</button>
+        <button class="special-tab" type="button" role="tab" aria-selected="false" data-line="BabyCure">BabyCure</button>
+        <button class="special-tab" type="button" role="tab" aria-selected="false" data-line="PetLovers">PetLovers</button>
+      </div>
+
+      <div class="special-stack">
+        <article class="line-box reveal" id="linea-naturalbio" data-line-panel="NaturalBIO">
+          <div class="line-head">
+            <span class="line-badge bio">NaturalBIO</span>
+            <h3>Biologico e sostenibile</h3>
+            <p>Materie prime certificate, agricoltura responsabile e ricette essenziali.</p>
+          </div>
+          <div class="grid small" id="grid-naturalbio"></div>
+        </article>
+
+        <article class="line-box reveal" id="linea-babycure" data-line-panel="BabyCure">
+          <div class="line-head">
+            <span class="line-badge baby">BabyCure</span>
+            <h3>Cura delicata per i più piccoli</h3>
+            <p>Formule dermatologicamente testate, pappine e accessori per ogni fase.</p>
+          </div>
+          <div class="grid small" id="grid-babycure"></div>
+        </article>
+
+        <article class="line-box reveal" id="linea-petlovers" data-line-panel="PetLovers">
+          <div class="line-head">
+            <span class="line-badge pet">PetLovers</span>
+            <h3>Tutto per cani e gatti</h3>
+            <p>Nutrizione bilanciata, snack golosi e igiene quotidiana per i tuoi animali.</p>
+          </div>
+          <div class="grid small" id="grid-petlovers"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="parafarmacia">
+      <div class="section-head">
+        <span class="pill-accent">Salute &amp; Benessere</span>
+        <h2>Parafarmacia Convì</h2>
+        <p>Consulenza quotidiana, integratori, dermocosmesi e dispositivi a prezzi trasparenti.</p>
+      </div>
+      <div class="grid small" id="parafarmacia-grid"></div>
+    </section>
+
+    <section class="wrap" id="avvisi">
+      <div class="section-head">
+        <h2>Avvisi per il consumatore</h2>
+        <p>Trasparenza e sicurezza: comunicazioni su lotti, richiami precauzionali e aggiornamenti di etichetta.</p>
+      </div>
+      <div class="filters" id="alert-filters" role="group" aria-label="Filtra avvisi per tipologia">
+        <button type="button" data-alert-filter="all" aria-pressed="true">Tutti</button>
+        <button type="button" data-alert-filter="warn" aria-pressed="false">Richiami</button>
+        <button type="button" data-alert-filter="info" aria-pressed="false">Aggiornamenti</button>
+      </div>
+      <div class="alerts-list" id="alerts-list"></div>
+    </section>
+
+    <section class="wrap" id="domicilio">
+      <div class="section-head">
+        <h2>A domicilio</h2>
+      </div>
+      <div class="panel">
+        <div class="scooter" aria-hidden="true">
+          <svg viewBox="0 0 64 40" width="76" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="15" cy="31" r="6"/>
+            <circle cx="49" cy="31" r="6"/>
+            <path d="M21 31h15l5-13h9l4 13"/>
+            <path d="M12 20h15l4 11"/>
+            <path d="M38 18l-3-8h-8"/>
+            <rect x="38" y="8" width="12" height="8" rx="2"/>
+          </svg>
+        </div>
+        <h3>La tua spesa Convì, fino alla porta</h3>
+        <p>Scegli i prodotti su Deliveroo, paga online e aspetta il rider. Disponibilità, orari e costi di consegna dipendono dalla tua zona.</p>
+        <a class="btn" href="https://deliveroo.it/" target="_blank" rel="noopener noreferrer">Ordina su Deliveroo</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="negozi">
+      <div class="section-head">
+        <h2>Trova il tuo Convì</h2>
+        <p>Cerca il punto vendita più vicino a te per città o indirizzo.</p>
+      </div>
+      <div class="search-field">
+        <label for="q">Scrivi la città o la via</label>
+        <input id="q" type="search" placeholder="Es. Napoli, Caserta..." autocomplete="off">
+      </div>
+      <ul id="stores"></ul>
+      <p id="none" class="empty-state" hidden>Nessun negozio trovato. Prova con un’altra città.</p>
+    </section>
+
+    <section class="wrap" id="novita">
+      <div class="section-head">
+        <h2>Novità e servizi</h2>
+        <p>Tutto quello che trovi nei nostri punti vendita.</p>
+      </div>
+      <div class="grid">
+        <article class="tile reveal"><h3>Carta Convì</h3><p>Raccogli punti a ogni spesa e usali per avere sconti.</p></article>
+        <article class="tile reveal"><h3>Ordina e ritira</h3><p>Prenoti la spesa e la ritiri in negozio quando vuoi.</p></article>
+        <article class="tile reveal"><h3>Banco su prenotazione</h3><p>Taglieri, torte salate e pesce pulito pronti per te.</p></article>
+        <article class="tile reveal"><h3>Buoni pasto</h3><p>Chiedi in cassa quali circuiti sono accettati.</p></article>
+        <article class="tile reveal"><h3>Meno sprechi</h3><p>Prodotti vicini alla scadenza a prezzo ridotto.</p></article>
+        <article class="tile reveal"><h3>Aiuto con le borse</h3><p>Ti diamo una mano fino all’auto, basta chiedere.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="gratta-vinci">
+      <div class="scratch-panel reveal">
+        <div class="scratch-copy">
+          <span class="pill-accent">Concorso digitale</span>
+          <h2>Gratta e Vinci spesa Convì</h2>
+          <p>Gratta la lamina turchese-smeraldo qui sotto (oppure usa “Scopri subito”) per sbloccare uno sconto immediato sulla tua lista.</p>
+          <div class="scratch-meter" aria-hidden="true">
+            <div id="scratch-bar" class="scratch-bar"></div>
+          </div>
+          <div class="scratch-actions">
+            <button id="scratch-reveal" class="btn volt" type="button">Scopri subito</button>
+            <button id="scratch-reset" type="button">Nuovo ticket</button>
+            <button id="scratch-claim" class="btn" type="button" disabled>Applica sconto alla lista</button>
+          </div>
+          <p id="scratch-status" class="scratch-status" aria-live="polite">Ticket attivo: gratta almeno il 45% dell’area.</p>
+        </div>
+
+        <div class="scratch-stage">
+          <div class="scratch-prize" id="scratch-prize">
+            <small>Hai vinto</small>
+            <strong id="prize-value">-5,00 €</strong>
+            <span id="prize-desc">sulla tua spesa Convì</span>
+          </div>
+          <canvas id="scratch-canvas" width="350" height="200" aria-label="Area da grattare del Gratta e Vinci spesa Convì"></canvas>
+          <div id="scratch-sparkles" class="scratch-sparkles" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="fornitori-partner">
+      <div class="section-head">
+        <h2>Diventa fornitore e Diventa partner</h2>
+        <p>Seleziona il tab per esplorare requisiti, filiere e ambiti di collaborazione con Convì.</p>
+      </div>
+
+      <div class="partner-tabs" role="tablist" aria-label="Sezioni fornitore e partner">
+        <button class="partner-tab" type="button" role="tab" aria-selected="true" data-partner="fornitore">Diventa fornitore</button>
+        <button class="partner-tab" type="button" role="tab" aria-selected="false" data-partner="partner">Diventa partner</button>
+      </div>
+
+      <div class="partner-cards">
+        <article class="partner-card reveal" data-partner-card="fornitore">
+          <span class="line-badge bio">Fornitori</span>
+          <h3>Diventa fornitore</h3>
+          <p>Aziende agricole, laboratori artigianali, linee bio, pet e parafarmacia che vogliono entrare a scaffale.</p>
+          <ul>
+            <li>Valorizzazione di filiere territoriali e DOP/IGP</li>
+            <li>Possibilità di inserimento a marchio Convì</li>
+            <li>Pagamenti tracciati e supporto logistico</li>
+          </ul>
+        </article>
+
+        <article class="partner-card reveal" data-partner-card="partner">
+          <span class="line-badge pet">Partnership</span>
+          <h3>Diventa partner</h3>
+          <p>Realtà di servizio, delivery, loyalty, energia pulita e iniziative locali per crescere insieme.</p>
+          <ul>
+            <li>Co-marketing con Fidelity Card Convì</li>
+            <li>Attivazioni nei punti vendita e delivery</li>
+            <li>Progetti di economia circolare e riduzione sprechi</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cart-drawer" class="drawer" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="cart-title">Lista della spesa</h2>
+      <button id="cart-close" type="button" aria-label="Chiudi lista della spesa">✕</button>
+    </div>
+    <ul id="cart-items" class="cart-list"></ul>
+    <p id="cart-empty" class="empty-state">La tua lista è vuota. Aggiungi qualche prodotto dal catalogo o dal volantino.</p>
+    <div class="drawer-foot">
+      <div class="cart-discount-row" id="cart-discount-row" hidden>
+        <span>Bonus Gratta &amp; Vinci</span>
+        <strong id="cart-discount">-€ 0,00</strong>
+      </div>
+      <div class="cart-total-row">
+        <span>Totale stimato</span>
+        <strong id="cart-total">€ 0,00</strong>
+      </div>
+      <div class="drawer-actions">
+        <button id="cart-copy" class="btn full" type="button">Copia lista</button>
+        <button id="cart-clear" class="btn ghost full" type="button">Svuota la lista</button>
+      </div>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <footer>
+    <div class="footer-fidelity">
+      <span class="fidelity-tag">Fidelity Card Convì</span>
+      <strong>1.240 punti • Livello Oro</strong>
+    </div>
+    <p>Convì - Perché conviene</p>
+    <div class="footer-links">
+      <a href="#fornitori-partner" data-select-partner="fornitore">Diventa fornitore</a>
+      <a href="#fornitori-partner" data-select-partner="partner">Diventa partner</a>
+      <a href="#avvisi">Avvisi per il consumatore</a>
+      <a href="#gratta-vinci">Gratta e Vinci spesa Convì</a>
+    </div>
+  </footer>
+</body>
+</html>
