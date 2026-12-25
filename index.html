@@ -20,7 +20,7 @@
   <a class="skip-link" href="#main-content">Salta al contenuto</a>
 
   <header>
-    <button id="fidelity-trigger" class="fidelity-card" type="button" aria-label="Fidelity Card Convì - Apri dettagli carta fedeltà">
+    <button id="fidelity-trigger" class="fidelity-card" type="button" aria-expanded="false" aria-controls="fidelity-card-section" aria-label="Fidelity Card Convì - Apri sezione carta fedeltà">
       <span class="fidelity-chip" aria-hidden="true"></span>
       <span class="fidelity-meta">
         <span class="fidelity-tag">Fidelity Card</span>
@@ -49,10 +49,9 @@
       <a href="#volantino">Volantino</a>
       <a href="#linee-speciali">Linee speciali</a>
       <a href="#parafarmacia">Parafarmacia</a>
-      <a href="#chef">Grandi Chef</a>
       <a href="#avvisi">Avvisi</a>
       <a href="#negozi">Negozi</a>
-      <a href="#fornitori-partner">Fornitori &amp; Partner</a>
+      <a href="#contatti-mail">Invia una mail</a>
     </nav>
   </header>
 
@@ -60,7 +59,6 @@
     <section id="home">
       <div class="hero">
         <div class="hero-copy">
-          <span class="pill-accent">Nuova stagione • Fidelity &amp; Risparmio</span>
           <h1>Convì.<br>Perché conviene.</h1>
           <p>La spesa di tutti i giorni, fresca e al prezzo giusto, vicino a casa tua.</p>
           <div class="hero-actions">
@@ -94,6 +92,43 @@
           <h3>Servizi in negozio</h3>
           <p>Tutto quello che ti semplifica la spesa di ogni giorno.</p>
         </a>
+      </div>
+    </section>
+
+    <section class="wrap fidelity-section" id="fidelity-card-section" hidden>
+      <div class="section-head fidelity-head">
+        <div>
+          <span class="pill-accent">Area Fedeltà</span>
+          <h2>La tua Fidelity Card Convì</h2>
+          <p>Tipologia carta, saldo punti aggiornato e carta digitale sempre a portata di mano.</p>
+        </div>
+        <button id="fidelity-close" type="button">Chiudi</button>
+      </div>
+
+      <div class="fidelity-showcase">
+        <div class="fidelity-visual" role="img" aria-label="Fidelity Card Convì Livello Oro con 485 punti rimanenti">
+          <div class="fidelity-card-overlay">
+            <span class="fidelity-tier-badge" id="fidelity-tier">Livello Oro</span>
+            <div class="fidelity-balance-box">
+              <small>Punti rimanenti</small>
+              <strong id="fidelity-points-display">485 pt</strong>
+            </div>
+          </div>
+          <img src="ConvìAlt.png" alt="Immagine Fidelity Card Convì" class="fidelity-card-img">
+          <div class="fidelity-card-footer">
+            <span>CONVÌ CARD • 0485 • 9912</span>
+            <span class="fidelity-chip" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="fidelity-details">
+          <h3>Dettagli carta</h3>
+          <ul>
+            <li><strong>Tipologia:</strong> Fidelity Card — Livello Oro</li>
+            <li><strong>Punti rimanenti:</strong> <span id="fidelity-points-text">485 punti</span></li>
+            <li><strong>Stato:</strong> Attiva su tutti i punti vendita Convì</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -295,40 +330,32 @@
       </div>
     </section>
 
-    <section class="wrap" id="fornitori-partner">
+    <section class="wrap" id="contatti-mail">
       <div class="section-head">
-        <h2>Diventa fornitore e Diventa partner</h2>
-        <p>Seleziona il tab per esplorare requisiti, filiere e ambiti di collaborazione con Convì.</p>
+        <h2>Invia una mail</h2>
+        <p>Scrivici per assistenza, segnalazioni, richieste di diventare partner o fornitori di Convì.</p>
       </div>
 
-      <div class="partner-tabs" role="tablist" aria-label="Sezioni fornitore e partner">
-        <button class="partner-tab" type="button" role="tab" aria-selected="true" data-partner="fornitore">Diventa fornitore</button>
-        <button class="partner-tab" type="button" role="tab" aria-selected="false" data-partner="partner">Diventa partner</button>
-      </div>
-
-      <div class="partner-cards">
-        <article class="partner-card reveal" data-partner-card="fornitore">
-          <span class="line-badge bio">Fornitori</span>
-          <h3>Diventa fornitore</h3>
-          <p>Aziende agricole, laboratori artigianali, linee bio, pet e parafarmacia che vogliono entrare a scaffale.</p>
-          <ul>
-            <li>Valorizzazione di filiere territoriali e DOP/IGP</li>
-            <li>Possibilità di inserimento a marchio Convì</li>
-            <li>Pagamenti tracciati e supporto logistico</li>
-          </ul>
-        </article>
-
-        <article class="partner-card reveal" data-partner-card="partner">
-          <span class="line-badge pet">Partnership</span>
-          <h3>Diventa partner</h3>
-          <p>Realtà di servizio, delivery, loyalty, energia pulita e iniziative locali per crescere insieme.</p>
-          <ul>
-            <li>Co-marketing con Fidelity Card Convì</li>
-            <li>Attivazioni nei punti vendita e delivery</li>
-            <li>Progetti di economia circolare e riduzione sprechi</li>
-          </ul>
-        </article>
-      </div>
+      <form class="mail-form reveal" id="mail-form">
+        <div class="mail-grid">
+          <div>
+            <label for="mail-nome">Nome o riferimento</label>
+            <input id="mail-nome" type="text" placeholder="Es. Marco Rossi" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="mail-oggetto">Oggetto</label>
+            <input id="mail-oggetto" type="text" placeholder="Es. Info Fidelity Card / Prodotto" required>
+          </div>
+        </div>
+        <div>
+          <label for="mail-testo">Messaggio</label>
+          <textarea id="mail-testo" rows="4" placeholder="Scrivi qui il tuo messaggio..." required></textarea>
+        </div>
+        <div class="mail-actions">
+          <button type="submit" class="btn">Invia una mail</button>
+          <span class="mail-status" id="mail-status" aria-live="polite"></span>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -359,15 +386,15 @@
   <footer>
     <div class="footer-fidelity">
       <span class="fidelity-tag">Fidelity Card Convì</span>
-      <strong>1.240 punti • Livello Oro</strong>
+      <strong>485 punti • Livello Oro</strong>
     </div>
     <p>Convì - Perché conviene</p>
     <div class="footer-links">
-      <a href="#fornitori-partner" data-select-partner="fornitore">Diventa fornitore</a>
-      <a href="#fornitori-partner" data-select-partner="partner">Diventa partner</a>
       <a href="#avvisi">Avvisi per il consumatore</a>
       <a href="#gratta-vinci">Gratta e Vinci spesa Convì</a>
+      <a href="#contatti-mail">Invia una mail</a>
     </div>
+    <button id="motion" type="button" aria-pressed="false">Ferma le animazioni</button>
   </footer>
 </body>
 </html>
