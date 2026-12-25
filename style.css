@@ -1182,10 +1182,6 @@ input:focus, textarea:focus {
   inset: 0;
   z-index: 3;
   opacity: 0;
-  background-image:
-    radial-gradient(var(--volt) 2.5px, transparent 3px),
-    radial-gradient(var(--teal) 2px, transparent 3px),
-    radial-gradient(var(--accent) 2px, transparent 3px);
   background-size: 46px 46px;
   background-position: 0 0, 22px 14px, 12px 32px;
   transition: opacity 0.35s ease;
